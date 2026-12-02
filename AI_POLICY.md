@@ -1,14 +1,24 @@
 # AI Policy
 
-At UnrealIRCd we use AI and other tools ourselves to help with writing
-code, doing security audits and finding other bugs. We also use AI
-heavily when writing new tests for our test suite, `unrealircd-tests`.
+UnrealIRCd is a mature project and our maintainers have decade(s)
+of experience with the codebase. Since 2026 we have been using AI
+for finding (security) bugs and when writing code.
+
+We do not blindly trust code that AI produces. That's why our
+maintainers have to review AI code line by line. They know the
+codebase well, including common pitfalls and interactions between
+subsystems.
+
+As a contributor you can use AI as well. You may need to disclose
+this in your PR, mainly so we know how much extra attention is needed
+when reviewing your code. For the exact disclosure rules, please read
+[Rules for contributors](#rules-for-contributors). And be sure to read
+the [FAQ](#faq) as well, as it shows how these rules work in practice.
 
 This document contains the rules on AI use for everyone contributing to
-UnrealIRCd itself, the `unrealircd` repository.
-
-For 3rd party modules in `unrealircd-contrib` there are separate
-rules, see [Use of AI](https://www.unrealircd.org/docs/Rules_for_3rd_party_modules_in_unrealircd-contrib)
+UnrealIRCd itself, the `unrealircd` repository. For 3rd party modules
+in `unrealircd-contrib` there are separate rules, see
+[Use of AI](https://www.unrealircd.org/docs/Rules_for_3rd_party_modules_in_unrealircd-contrib)
 there.
 
 ## Rules for contributors
