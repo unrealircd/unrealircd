@@ -5094,6 +5094,13 @@ void _sendnotice_tkl_del(const char *removed_by, TKL *tkl)
  */
 void _tkl_added(Client *client, TKL *tkl)
 {
+	/* Entries originating here (local user, RPC, ..) that bypass cmd_tkl_add
+	 * (eg rpc spamfilter.add / server_ban.add) still need an id. Never do this
+	 * for entries received from a remote server: those keep whatever id they came with.
+	 */
+	if (!tkl->id[0] && (IsMe(client) || !IsServer(client)))
+		tkl_generate_id(tkl);
+
 	RunHook(HOOKTYPE_TKL_ADD, client, tkl);
 
 	sendnotice_tkl_add(tkl);
